@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,6 +48,7 @@
     }
 
     .model-card {
+      position: relative;
       border: 1px solid #dddddd;
       border-radius: 10px;
       overflow: hidden;
@@ -80,6 +82,78 @@
       cursor: pointer;
     }
 
+    /* Fullscreen Button */
+
+    .fullscreen-button {
+      position: absolute;
+      top: 75px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: #ffffff;
+      color: #333333;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .fullscreen-button:hover {
+      background: #e8e8e8;
+    }
+
+    .fullscreen-button svg {
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+    }
+
+    /* Fullscreen Layout */
+
+    .model-card:fullscreen {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      border: none;
+      border-radius: 0;
+      background: #f5f5f5;
+    }
+
+    .model-card:fullscreen h3 {
+      flex-shrink: 0;
+      font-size: 22px;
+      padding: 15px;
+    }
+
+    .model-card:fullscreen model-viewer {
+      flex: 1 1 0;
+      width: 100%;
+      height: 0;
+      min-height: 0;
+      background: #f5f5f5;
+    }
+
+    .model-card::backdrop {
+      background: #f5f5f5;
+    }
+
+    /* Hide fullscreen button on touchscreen-only devices */
+
+    @media (hover: none) and (pointer: coarse) {
+      .fullscreen-button {
+        display: none;
+      }
+    }
+
+    /* Mobile Layout */
+
     @media (max-width: 768px) {
       .gallery {
         grid-template-columns: 1fr;
@@ -110,7 +184,6 @@
 
 <p>While the models can be rotated and explored directly on this webpage, we recommend using an AR-compatible smartphone or tablet for the full experience.</p>
 
-
 <section class="instructions">
 
 <h2 style="text-align:center;">Explore in Augmented Reality</h2>
@@ -123,10 +196,9 @@
 
 </section>
 
-
 <h2>Explore the Models</h2>
 
-<p>Click and drag to rotate each model, and scroll or pinch to zoom in and examine anatomical details.</p>
+<p>Click and drag to rotate each model, and scroll or pinch to zoom in and examine anatomical details. Desktop users can select the fullscreen icon in the upper-right corner of each viewer for a larger viewing experience. Press Escape or select the exit fullscreen icon to return to the gallery.</p>
 
 <div class="gallery">
 
@@ -278,5 +350,88 @@
 
 </main>
 
+<!-- Fullscreen JavaScript -->
+
+<script>
+  const fullscreenIcon = `
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+      <path d="M16 3h3a2 2 0 0 1 2 2v3"/>
+      <path d="M21 16v3a2 2 0 0 1-2 2h-3"/>
+      <path d="M8 21H5a2 2 0 0 1-2-2v-3"/>
+    </svg>
+  `;
+
+  const exitFullscreenIcon = `
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true">
+      <path d="M8 3v3a2 2 0 0 1-2 2H3"/>
+      <path d="M16 3v3a2 2 0 0 0 2 2h3"/>
+      <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+      <path d="M3 16h3a2 2 0 0 1 2 2v3"/>
+    </svg>
+  `;
+
+  document.querySelectorAll(".model-card").forEach(card => {
+
+    if (!document.fullscreenEnabled || !card.requestFullscreen) {
+      return;
+    }
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "fullscreen-button";
+    button.innerHTML = fullscreenIcon;
+    button.title = "Enter Fullscreen";
+    button.setAttribute("aria-label", "Enter Fullscreen");
+
+    card.appendChild(button);
+
+    button.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === card) {
+          await document.exitFullscreen();
+        } else {
+          await card.requestFullscreen();
+        }
+      } catch (error) {
+        console.error("Fullscreen error:", error);
+      }
+    });
+
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+
+    document.querySelectorAll(".model-card").forEach(card => {
+
+      const button = card.querySelector(".fullscreen-button");
+
+      if (!button) return;
+
+      const isFullscreen = document.fullscreenElement === card;
+
+      button.innerHTML = isFullscreen
+        ? exitFullscreenIcon
+        : fullscreenIcon;
+
+      button.title = isFullscreen
+        ? "Exit Fullscreen"
+        : "Enter Fullscreen";
+
+      button.setAttribute("aria-label", button.title);
+
+    });
+
+  });
+</script>
+
 </body>
 </html>
+
