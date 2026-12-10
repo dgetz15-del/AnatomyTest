@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive Anatomy: From 3D Models to Augmented Reality</title>
+  <title>Digitizing Comparative Anatomy</title>
 
   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 
@@ -216,6 +216,15 @@
     .thinglink-frame { height: clamp(420px, 75vw, 750px); }
     .embed-caption { padding: 12px 16px; margin: 0; font-size: 14px; }
     .embed-caption a { color: #1e407c; }
+    .subtitle { font-size: 1.2rem; color: #555; margin-top: -8px; }
+    .vr-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 25px; align-items: start; }
+    .vr-layout .embed-card, .vr-layout .instructions { margin: 0; }
+    .video-frame { aspect-ratio: 16 / 9; height: auto; }
+    .shortcode { text-align: center; background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+    .shortcode strong { display: block; color: #1e407c; font-size: 2rem; letter-spacing: 0.06em; }
+    .vr-layout h3 { margin-top: 0; }
+    .vr-layout li { margin-bottom: 8px; }
+    @media (max-width: 768px) { .vr-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
 
@@ -223,19 +232,27 @@
 
 <main>
 
-<h1>Interactive Anatomy: From 3D Models to Augmented Reality</h1>
-
-<p>This project explores how 3D digitization and immersive technologies can expand opportunities for students to engage with anatomical specimens in comparative anatomy courses. From interactive 3D model collections to digital assessments and augmented reality experiences, each stage builds upon the same foundational digital assets to create new opportunities for learning.</p>
+<h1>Digitizing Comparative Anatomy</h1>
+<p class="subtitle">Enhancing veterinary science education through 3D scanning, interactive assessments, and immersive learning.</p>
 
 <nav class="project-nav" aria-label="Project sections">
+  <a href="#overview">Project Overview</a>
   <a href="#model-collection">3D Model Collection</a>
   <a href="#interactive-quizzes">Interactive Quizzes</a>
-  <a href="#augmented-reality">Augmented Reality</a>
+  <a href="#virtual-reality">Virtual Reality</a>
+  <a href="#augmented-reality">Future Directions: AR</a>
 </nav>
+
+<section id="overview" aria-labelledby="overview-heading">
+  <h2 id="overview-heading">Project Overview</h2>
+  <p>Developed to support VBSC 421 (Comparative Anatomy) at Penn State, this project explores how 3D digitization can expand opportunities for students to study anatomical specimens beyond the traditional laboratory environment. Over several years, the project has evolved from a collection of annotated 3D models into interactive self-assessments and optional virtual reality experiences.</p>
+  <p>Each stage builds upon the same collection of digital specimens, addressing different learning needs while creating opportunities for future instructional applications.</p>
+</section>
 
 <section class="project-section" id="model-collection">
   <h2>1. Digitizing Anatomical Specimens</h2>
-  <p>Through 3D scanning, anatomical specimens can be preserved as digital models that students can access beyond the traditional laboratory setting. These interactive models allow students to rotate, zoom in on, and examine specimens from multiple perspectives. The Sketchfab collection below showcases examples of these digitized anatomical specimens.</p>
+  <p>Over several years, a collection of anatomical specimens was digitized through 3D scanning and made available through Sketchfab. The interactive models were annotated to identify key anatomical structures students were expected to learn and embedded directly into the VBSC 421 Canvas course site.</p>
+  <p>These resources allow students to independently review anatomical structures, rotate and examine specimens from multiple perspectives, and study at their own pace outside scheduled laboratory sessions. Explore examples from the collection below.</p>
   <div class="embed-card">
     <h3>Teaching With Technology Award Collection</h3>
     <iframe class="sketchfab-frame" src="https://sketchfab.com/playlists/embed?collection=b29d974106544f9bae65137de683b382&amp;autostart=0" title="Teaching With Technology Award Collection" loading="lazy" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking; web-share"></iframe>
@@ -245,7 +262,8 @@
 
 <section class="project-section" id="interactive-quizzes">
   <h2>2. Interactive Learning and Assessment</h2>
-  <p>Building upon the collection of digitized specimens, ThingLink provides a platform for transforming 3D models into interactive learning and assessment experiences. Students can examine anatomical specimens and answer questions that challenge them to identify specific structures. These experiences also provide opportunities to assess students' understanding of anatomical structures across different species.</p>
+  <p>While Sketchfab provided an effective way for students to review labeled anatomical specimens, there was an opportunity to help students test their knowledge independently before exams.</p>
+  <p>Using ThingLink, existing 3D models were incorporated into interactive quizzes that challenge students to identify anatomical structures across different specimens and species. Rather than simply reviewing labels, students can practice recalling and applying their anatomical knowledge. The brain quiz below is an example of this approach.</p>
   <div class="embed-card">
     <h3>Comparative Anatomy: Brain Quiz</h3>
     <iframe class="thinglink-frame" src="https://www.thinglink.com/view/scenario/2181809016940790246" title="Brain Quiz Web Version 2026" loading="lazy" allowfullscreen allow="fullscreen; gyroscope; accelerometer; magnetometer"></iframe>
@@ -253,10 +271,36 @@
   </div>
 </section>
 
+<section class="project-section" id="virtual-reality">
+  <h2>3. Experiencing Anatomy in Virtual Reality</h2>
+  <p>The release of the ThingLink VR app made it easier to access content created in ThingLink directly within a virtual reality headset, without developing a separate application. This provided an additional way for students to experience the comparative anatomy quizzes.</p>
+  <p>Students could complete the quizzes online or schedule a session to use the VR version. While most students chose the online format, students who used the VR version returned for multiple sessions.</p>
+  <p>Anyone with a compatible VR headset can try the immersive version of the brain quiz using the instructions below. The video provides a preview for those without access to a headset.</p>
+  <div class="vr-layout">
+    <div class="embed-card">
+      <h3>Preview the VR Experience</h3>
+      <iframe class="video-frame" src="https://www.youtube.com/embed/gOU3trO1DLQ" title="Comparative Anatomy Quiz - Virtual Reality Demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <p class="embed-caption">Watch a demonstration recorded inside a VR headset, showing how to access the quiz and interact with the anatomical specimens. <a href="https://www.youtube.com/watch?v=gOU3trO1DLQ" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p>
+    </div>
+    <div class="instructions">
+      <h3>Try It Yourself</h3>
+      <p>Use the ThingLink app on your compatible VR headset to access the brain quiz.</p>
+      <div class="shortcode">ThingLink Shortcode<strong>WGmX55</strong></div>
+      <ol>
+        <li>Launch the ThingLink app on your VR headset.</li>
+        <li>Select <strong>Shortcode</strong> from the home screen.</li>
+        <li>Enter the shortcode <strong>WGmX55</strong>.</li>
+        <li>Press <strong>Start</strong> to launch the quiz.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section class="project-section" id="augmented-reality">
-<h2>3. Exploring Anatomy in Augmented Reality</h2>
-<p>Augmented reality extends the use of these digital specimens beyond the screen, allowing students to place anatomical models at their actual scale within their physical environment. Using compatible smartphones or tablets, students can move around specimens and examine anatomical structures from different perspectives.</p>
-<p>While the models can be rotated and explored directly on this webpage, we recommend using an AR-compatible smartphone or tablet for the full experience.</p>
+<h2>4. Future Directions: Augmented Reality</h2>
+<p>The growing collection of digitized anatomical specimens provides opportunities to explore additional applications of immersive technology. One potential direction is augmented reality (AR), which allows students to place digital specimens at their actual scale within their physical environment using compatible smartphones or tablets.</p>
+<p>Although augmented reality has not yet been incorporated into VBSC 421, the interactive models below demonstrate how existing digital assets could be repurposed to provide another way for students to explore anatomical structures without requiring a dedicated VR headset.</p>
+<p>The models can also be rotated and explored directly on this webpage using a desktop or mobile device.</p>
 
 <section class="instructions">
 
@@ -510,4 +554,5 @@
 
 </body>
 </html>
+
 
