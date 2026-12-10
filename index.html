@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Augmented Reality Anatomy Models</title>
+  <title>Interactive Anatomy: From 3D Models to Augmented Reality</title>
 
   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 
@@ -171,6 +171,51 @@
         font-size: 28px;
       }
     }
+
+    /* Project navigation and responsive embeds */
+    .project-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0;
+    }
+    .project-nav a {
+      background: #1e407c;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .project-nav a:hover { background: #16305e; }
+    .project-nav a:focus-visible { outline: 3px solid #333; outline-offset: 3px; }
+    .project-section {
+      margin: 40px 0;
+      padding-top: 20px;
+      border-top: 1px solid #dddddd;
+      scroll-margin-top: 20px;
+    }
+    .embed-card {
+      border: 1px solid #dddddd;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f5f5f5;
+      margin: 20px 0;
+    }
+    .embed-card h3 {
+      text-align: center;
+      margin: 0;
+      padding: 15px;
+      background: #eeeeee;
+    }
+    .embed-card iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+    .sketchfab-frame { height: clamp(320px, 60vw, 650px); }
+    .thinglink-frame { height: clamp(420px, 75vw, 750px); }
+    .embed-caption { padding: 12px 16px; margin: 0; font-size: 14px; }
+    .embed-caption a { color: #1e407c; }
   </style>
 </head>
 
@@ -178,10 +223,39 @@
 
 <main>
 
-<h1>Augmented Reality Anatomy Models</h1>
+<h1>Interactive Anatomy: From 3D Models to Augmented Reality</h1>
 
-<p>These interactive 3D anatomical models are designed to be explored in augmented reality (AR), allowing students to examine anatomical structures from multiple perspectives and interact with specimens within their own physical environment.</p>
+<p>This project explores how 3D digitization and immersive technologies can expand opportunities for students to engage with anatomical specimens in comparative anatomy courses. From interactive 3D model collections to digital assessments and augmented reality experiences, each stage builds upon the same foundational digital assets to create new opportunities for learning.</p>
 
+<nav class="project-nav" aria-label="Project sections">
+  <a href="#model-collection">3D Model Collection</a>
+  <a href="#interactive-quizzes">Interactive Quizzes</a>
+  <a href="#augmented-reality">Augmented Reality</a>
+</nav>
+
+<section class="project-section" id="model-collection">
+  <h2>1. Digitizing Anatomical Specimens</h2>
+  <p>Through 3D scanning, anatomical specimens can be preserved as digital models that students can access beyond the traditional laboratory setting. These interactive models allow students to rotate, zoom in on, and examine specimens from multiple perspectives. The Sketchfab collection below showcases examples of these digitized anatomical specimens.</p>
+  <div class="embed-card">
+    <h3>Teaching With Technology Award Collection</h3>
+    <iframe class="sketchfab-frame" src="https://sketchfab.com/playlists/embed?collection=b29d974106544f9bae65137de683b382&amp;autostart=0" title="Teaching With Technology Award Collection" loading="lazy" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking; web-share"></iframe>
+    <p class="embed-caption"><a href="https://sketchfab.com/jdb56/collections/teaching-with-technology-award-collection-b29d974106544f9bae65137de683b382" target="_blank" rel="noopener noreferrer">Teaching With Technology Award Collection</a> by <a href="https://sketchfab.com/jdb56" target="_blank" rel="noopener noreferrer">jdb56</a> on <a href="https://sketchfab.com" target="_blank" rel="noopener noreferrer">Sketchfab</a>.</p>
+  </div>
+</section>
+
+<section class="project-section" id="interactive-quizzes">
+  <h2>2. Interactive Learning and Assessment</h2>
+  <p>Building upon the collection of digitized specimens, ThingLink provides a platform for transforming 3D models into interactive learning and assessment experiences. Students can examine anatomical specimens and answer questions that challenge them to identify specific structures. These experiences also provide opportunities to assess students' understanding of anatomical structures across different species.</p>
+  <div class="embed-card">
+    <h3>Comparative Anatomy: Brain Quiz</h3>
+    <iframe class="thinglink-frame" src="https://www.thinglink.com/view/scenario/2181809016940790246" title="Brain Quiz Web Version 2026" loading="lazy" allowfullscreen allow="fullscreen; gyroscope; accelerometer; magnetometer"></iframe>
+    <p class="embed-caption"><a href="https://www.thinglink.com/view/scenario/2181809016940790246" target="_blank" rel="noopener noreferrer">Open the brain quiz in a new tab</a>.</p>
+  </div>
+</section>
+
+<section class="project-section" id="augmented-reality">
+<h2>3. Exploring Anatomy in Augmented Reality</h2>
+<p>Augmented reality extends the use of these digital specimens beyond the screen, allowing students to place anatomical models at their actual scale within their physical environment. Using compatible smartphones or tablets, students can move around specimens and examine anatomical structures from different perspectives.</p>
 <p>While the models can be rotated and explored directly on this webpage, we recommend using an AR-compatible smartphone or tablet for the full experience.</p>
 
 <section class="instructions">
@@ -347,6 +421,8 @@
 </div>
 
 </div>
+
+</section>
 
 </main>
 
