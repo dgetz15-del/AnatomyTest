@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Augmented Reality Anatomy Models</title>
+
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #333333;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    h1, h2 {
+      color: #1e407c;
+      line-height: 1.3;
+    }
+
+    .instructions {
+      background: #f4f6f8;
+      border: 1px solid #dddddd;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 25px 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .model-card {
+      border: 1px solid #dddddd;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f5f5f5;
+    }
+
+    .model-card h3 {
+      text-align: center;
+      margin: 0;
+      padding: 15px;
+      background: #eeeeee;
+    }
+
+    model-viewer {
+      display: block;
+      width: 100%;
+      height: 450px;
+      background: #f5f5f5;
+    }
+
+    .ar-button {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: #1e407c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      model-viewer {
+        height: 400px;
+      }
+
+      main {
+        padding: 20px 15px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main>
+
+<h1>Augmented Reality Anatomy Models</h1>
+
+<p>These interactive 3D anatomical models are designed to be explored in augmented reality (AR), allowing students to examine anatomical structures from multiple perspectives and interact with specimens within their own physical environment.</p>
+
+<p>While the models can be rotated and explored directly on this webpage, we recommend using an AR-compatible smartphone or tablet for the full experience.</p>
+
+<section class="instructions">
+
+<h2>Explore in Augmented Reality</h2>
+
+<p>Select the View in AR button on any model to place it in your physical environment. The anatomical models are presented at their actual scale and are best viewed on a flat, elevated surface, such as a table or desk. This allows you to move around the specimens and examine their anatomical structures from multiple perspectives. Compatible iOS and Android devices are supported.</p>
+
+</section>
+
+<h2>Explore the Models</h2>
+
+<p>Click and drag to rotate each model, and scroll or pinch to zoom in and examine anatomical details.</p>
+
+<div class="gallery">
+
+<!-- Calf Heart -->
+
+<div class="model-card">
+  <h3>Calf Heart</h3>
+  <model-viewer
+    src="calf-heart.glb"
+    ios-src="calf-heart.usdz"
+    alt="Calf Heart"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+<!-- Open Heart Model -->
+
+<div class="model-card">
+  <h3>Open Heart Model</h3>
+  <model-viewer
+    src="heart-model-open.glb"
+    ios-src="heart-model-open.usdz"
+    alt="Open Heart Model"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+<!-- Pig Heart -->
+
+<div class="model-card">
+  <h3>Pig Heart</h3>
+  <model-viewer
+    src="pig-heart.glb"
+    ios-src="pig-heart.usdz"
+    alt="Pig Heart"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+<!-- Shark Skull -->
+
+<div class="model-card">
+  <h3>Shark Skull</h3>
+  <model-viewer
+    src="shark-skull.glb"
+    ios-src="shark-skull.usdz"
+    alt="Shark Skull"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+<!-- Sagittal Brain -->
+
+<div class="model-card">
+  <h3>Sagittal Brain</h3>
+  <model-viewer
+    src="sagittal-brain.glb"
+    ios-src="sagittal-brain.usdz"
+    alt="Sagittal Brain"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+<!-- Colored Sagittal Brain -->
+
+<div class="model-card">
+  <h3>Colored Sagittal Brain</h3>
+  <model-viewer
+    src="sagittal-brain-colored.glb"
+    ios-src="sagittal-brain-colored.usdz"
+    alt="Colored Sagittal Brain"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+<!-- Whole Brain -->
+
+<div class="model-card">
+  <h3>Whole Brain</h3>
+  <model-viewer
+    src="whole-brain.glb"
+    ios-src="whole-brain.usdz"
+    alt="Whole Brain"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+<!-- Whole Skull Without Mandible -->
+
+<div class="model-card">
+  <h3>Whole Skull Without Mandible</h3>
+  <model-viewer
+    src="whole-skull-without-mandible.glb"
+    ios-src="whole-skull-without-mandible.usdz"
+    alt="Whole Skull Without Mandible"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    loading="lazy"
+    shadow-intensity="1">
+    <button slot="ar-button" class="ar-button">View in AR</button>
+  </model-viewer>
+</div>
+
+</div>
+
+</main>
+
+</body>
+</html>
